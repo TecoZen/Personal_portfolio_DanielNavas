@@ -1,0 +1,473 @@
+<!--
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio project display - Fantasy Card Game by Daniel Navas">
+    <title>Project Display</title>
+    <link rel="stylesheet" href="display.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav id="navbar">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#project-details">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="project-intro" class="animate-on-scroll">
+        <div class="intro-content">
+            <h1>Fantasy Card Game</h1>
+            <p class="lead">Front-end Team Leader</p>
+        </div>
+    </section>
+
+    <section id="project-details" class="animate-on-scroll">
+        <div class="details-container">
+            <h2>About this Project</h2>
+            <p class="description">As the Front-End Team Leader for this project, I led the development of a multiplatform application using Flutter. Our team collaborated through Asana for project management, GitHub for version control, and Discord for communication. The project was a fantasy card game developed for the Kings League America.</p>
+            <div class="video-section">
+                <div class="section-header">
+                    <span class="section-tag">Featured Project</span>
+                    <h2>Fantasy Card Game</h2>
+                    <p>Experience the Kings League Americas in action</p>
+                </div>
+                
+               
+                <a href="https://www.youtube.com/watch?v=xN4zWWaxdm8" target="_blank" class="video-link">
+                    <div class="video-thumbnail">
+                    <img 
+                        src="https://img.youtube.com/vi/xN4zWWaxdm8/maxresdefault.jpg" 
+                        alt="Kings League Americas - Fantasy Card Game"
+                        class="thumbnail-img"
+                        onerror="this.src='https://img.youtube.com/vi/xN4zWWaxdm8/hqdefault.jpg'"
+                    >
+                    <div class="play-button">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="video-badge">
+                        <i class="fab fa-youtube"></i> Watch on YouTube
+                    </div>
+                    </div>
+                </a>
+  
+                <p class="video-caption">Click to watch on YouTube →</p>
+            </div>
+            <h2>How</h2>
+            <p class = "description">I worked under the Scrum/Agile methodology, organizing and managing recurring sprints where I was responsible for structuring, reviewing, and presenting the progress of the Front-End team throughout the project. Additionally, I led the onboarding and continuous training of the Front-End team, providing support for resolving issues and adapting to updates as they arose.</p>
+
+        </div>
+    </section>
+
+    <section id="tools" class="animate-on-scroll">
+        <h2>Project Tools</h2>
+        <div class="tools-grid">
+            <div class="tool-item">
+                <img src="assets/flutter_logo.png" alt="Flutter">
+                <p>Flutter</p>
+            </div>
+            <div class="tool-item">
+                <img src="assets/github_logo.png" alt="GitHub">
+                <p>GitHub</p>
+            </div>
+            <div class="tool-item">
+                <img src="assets/asana_logo.png" alt="Asana">
+                <p>Asana</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="animate-on-scroll">
+        <h2>Let´s Connect!</h2>
+        <p class="lead">Reach me out.</p>
+        <div class="contact_img">
+            <a href="https://github.com/TecoZen" target="_blank" rel="noopener noreferrer">
+                <img src="assets/github_logo.png" alt="GitHub Logo">
+            </a>
+            <a href="https://www.linkedin.com/in/daniel-navas-garaicochea/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/linkedin_logo.png" alt="LinkedIn Logo">
+            </a> 
+            <a href="mailto:danngwork@gmail.com">
+                <img src="assets/mail_logo.png" alt="Email Logo">
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Daniel Navas</p>
+    </footer>
+
+    <script>
+        // Animación simple para scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animate-on-scroll').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
+
+-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fantasy Card Game - Kings League Americas Project by Daniel Navas">
+    <title>Fantasy Card Game | Kings League Americas</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="displayy.css">
+</head>
+<body>
+    
+    <!-- Navbar Kings League Style -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-kl">KLA</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#project-details" class="nav-link active"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="https://github.com/TecoZen/KLA_Fantasy_Sprints_Flutter" target="_blank" class="nav-link github-link">
+                    <i class="fab fa-github"></i> Code
+                </a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Kings League Theme -->
+    <section id="project-intro" class="animate-on-scroll">
+        <div class="kl-background">
+            <div class="kl-shapes">
+                <div class="kl-shape shape-1"></div>
+                <div class="kl-shape shape-2"></div>
+                <div class="kl-shape shape-3"></div>
+            </div>
+            <div class="kl-grid-overlay"></div>
+        </div>
+        
+        <div class="intro-content">
+            <div class="kl-badge">
+                <i class="fas fa-crown"></i> Kings League Americas
+            </div>
+            <h1 class="kl-title">Fantasy Card Game</h1>
+            <p class="kl-subtitle">Front-end Team Leader</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-value">Flutter</span>
+                    <span class="stat-label">Multiplatform</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">Scrum</span>
+                    <span class="stat-label">Methodology</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">8+</span>
+                    <span class="stat-label">Team Members</span>
+                </div>
+            </div>
+            
+            <div class="hero-actions">
+                <a href="https://github.com/TecoZen/KLA_Fantasy_Sprints_Flutter" target="_blank" class="btn btn-github">
+                    <i class="fab fa-github"></i> View Source Code
+                </a>
+                <a href="#project-details" class="btn btn-outline">
+                    <i class="fas fa-arrow-down"></i> Learn More
+                </a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Discover</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Project Details Section -->
+    <section id="project-details" class="animate-on-scroll">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Project Overview</span>
+                <h2>About This Project</h2>
+            </div>
+            
+            <div class="details-grid">
+                <div class="details-text">
+                    <p class="description">As the <strong>Front-End Team Leader</strong> for this project, I led the development of a multiplatform application using <strong>Flutter</strong>. Our team collaborated through Asana for project management, GitHub for version control, and Discord for communication.</p>
+                    
+                    <p class="description">The project was a <strong>fantasy card game</strong> developed for the <strong>Kings League Americas</strong>, featuring strategic gameplay, collectible cards, and an immersive user experience across mobile and web platforms.</p>
+                    
+                    <!-- GitHub Reference Card -->
+                    <div class="github-card">
+                        <div class="github-header">
+                            <i class="fab fa-github"></i>
+                            <span>Repository</span>
+                        </div>
+                        <div class="github-body">
+                            <p><strong>KLA_Fantasy_Sprints_Flutter</strong></p>
+                            <p class="github-desc">Front-end codebase with Flutter implementation, sprint organization, and team collaboration artifacts.</p>
+                            <a href="https://github.com/TecoZen/KLA_Fantasy_Sprints_Flutter" target="_blank" class="github-link-btn">
+                                <i class="fas fa-external-link-alt"></i> Explore Repository
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="details-visual">
+                    <!-- Video Section -->
+                    <div class="video-section">
+                        <a href="https://www.youtube.com/watch?v=xN4zWWaxdm8" target="_blank" class="video-link">
+                            <div class="video-thumbnail">
+                                <img 
+                                    src="https://img.youtube.com/vi/xN4zWWaxdm8/maxresdefault.jpg" 
+                                    alt="Kings League Americas - Fantasy Card Game"
+                                    class="thumbnail-img"
+                                    onerror="this.src='https://img.youtube.com/vi/xN4zWWaxdm8/hqdefault.jpg'"
+                                >
+                                <div class="play-button">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div class="video-badge">
+                                    <i class="fab fa-youtube"></i> Watch
+                                </div>
+                            </div>
+                        </a>
+                        <p class="video-caption">Kings League Americas in action →</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- How Section -->
+            <div class="how-section">
+                <h3>How We Built It</h3>
+                <p class="description">I worked under the <strong>Scrum/Agile methodology</strong>, organizing and managing recurring sprints where I was responsible for structuring, reviewing, and presenting the progress of the Front-End team throughout the project.</p>
+                
+                <div class="process-grid">
+                    <div class="process-item">
+                        <div class="process-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Team Leadership</h4>
+                        <p>Onboarding, training, and continuous support for Front-End developers.</p>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-icon">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <h4>Sprint Management</h4>
+                        <p>Planning, reviewing, and delivering incremental features each sprint.</p>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4>Multiplatform Dev</h4>
+                        <p>Flutter implementation for seamless mobile and web experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section - Kings League Style -->
+    <section id="tools" class="animate-on-scroll">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Tech Stack</span>
+                <h2>Project Tools</h2>
+            </div>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon kl-purple">
+                        <img src="assets/flutter_logo.png" alt="Flutter">
+                    </div>
+                    <h4>Flutter</h4>
+                    <p>Multiplatform Framework</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon kl-gold">
+                        <img src="assets/github_logo.png" alt="GitHub">
+                    </div>
+                    <h4>GitHub</h4>
+                    <p>Version Control & CI/CD</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon kl-red">
+                        <img src="assets/asana_logo.png" alt="Asana">
+                    </div>
+                    <h4>Asana</h4>
+                    <p>Project Management</p>
+                </div>
+            </div>
+            
+            <!-- Additional Tools -->
+            <div class="tools-extra">
+                <span class="tools-label">Also used:</span>
+                <div class="tools-chips">
+                    <span class="tool-chip">Dart</span>
+                    <span class="tool-chip">Discord</span>
+                    <span class="tool-chip">Figma</span>
+                    <span class="tool-chip">Git</span>
+                    <span class="tool-chip">Agile</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="animate-on-scroll">
+        <div class="contact-container">
+            <div class="contact-header">
+                <span class="section-tag">Get in Touch</span>
+                <h2>Let's Connect!</h2>
+                <p>Interested in collaborating or learning more about this project?</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-methods">
+                    <a href="https://github.com/TecoZen" target="_blank" class="contact-method">
+                        <div class="method-icon">
+                            <img src="assets/github_logo.png" alt="GitHub">
+                        </div>
+                        <div class="method-info">
+                            <h4>GitHub</h4>
+                            <p>Explore my repositories</p>
+                        </div>
+                        <i class="fas fa-arrow-right method-arrow"></i>
+                    </a>
+                    
+                    <a href="https://www.linkedin.com/in/daniel-navas-garaicochea/" target="_blank" class="contact-method">
+                        <div class="method-icon">
+                            <img src="assets/linkedin_logo.png" alt="LinkedIn">
+                        </div>
+                        <div class="method-info">
+                            <h4>LinkedIn</h4>
+                            <p>Professional network</p>
+                        </div>
+                        <i class="fas fa-arrow-right method-arrow"></i>
+                    </a>
+                    
+                    <a href="mailto:danngwork@gmail.com" class="contact-method">
+                        <div class="method-icon">
+                            <img src="assets/mail_logo.png" alt="Email">
+                        </div>
+                        <div class="method-info">
+                            <h4>Email</h4>
+                            <p>danngwork@gmail.com</p>
+                        </div>
+                        <i class="fas fa-arrow-right method-arrow"></i>
+                    </a>
+                </div>
+                
+                <div class="contact-cta">
+                    <a href="mailto:danngwork@gmail.com" class="btn btn-primary btn-large">
+                        <i class="fas fa-paper-plane"></i> Send Me a Message
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo-kl">KLA</span>
+                <p>Fantasy Card Game Project</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="#project-details">About</a>
+                <a href="https://github.com/TecoZen/KLA_Fantasy_Sprints_Flutter" target="_blank">GitHub</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://github.com/TecoZen" target="_blank" aria-label="GitHub">
+                    <img src="assets/github_logo.png" alt="GitHub">
+                </a>
+                <a href="https://www.linkedin.com/in/daniel-navas-garaicochea/" target="_blank" aria-label="LinkedIn">
+                    <img src="assets/linkedin_logo.png" alt="LinkedIn">
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Daniel Navas. Built with <i class="fas fa-heart"></i> for Kings League Americas.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileToggle?.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    navLinks?.classList.remove('active');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

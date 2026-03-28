@@ -1,0 +1,678 @@
+<!--
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My personal portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav id="navbar">
+        <ul>
+            <li><a href="#welcome-section">About me</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="welcome-section" class="animate-on-scroll">
+        <div class="welcome-content">
+            
+            <div class="lead-row">
+                <h1>Hello, I´m Daniel</h1>
+                <a href="https://github.com/TecoZen" target="_blank">
+                    <img src="assets/github_logo.png" alt="GitHub Logo">
+                  </a>
+                  <a href="https://www.linkedin.com/in/daniel-navas-garaicochea/" target="_blank">
+                    <img src="assets/linkedin_logo.png" alt="LinkedIn Logo">
+                  </a> 
+            </div>
+            <div><p class="lead" id="dynamic-text"></p></div>
+            <p class="lead1">TEAM LEADER/DEVELOPER</p>
+            
+
+        </div>
+    </section>
+
+    <section id="projects" class="animate-on-scroll">
+        <h2>My Projects</h2>
+        <div class="projects-grid">
+            <div class="project-tile">
+                <a href="kla_project.html" class="project-link">
+                    <img src="assets/kla.jpg" alt="Proyecto Uno">
+                    <p class="project-title">Fantasy Card Game</p>
+                </a>
+            </div>
+            <div class="project-tile">
+                <a href="https://automotrizgtz.com/" target="_blank">
+                    <img src="assets/automotive.jpg" alt="Proyecto Uno">
+                    <p class="project-title">Automotive Web Page</p>
+                </a>
+            </div>
+            <div class="project-tile">
+                <a href="land_page.html" class="project-link">
+                    <img src="assets/landpage.png" alt="Proyecto Uno">
+                    <p class="project-title">Landing Store Page</p>
+                </a>
+            
+            </div>
+            <div class="project-tile">
+                <a href="https://automotrizgtz.com/" target="_blank">
+                    <img src="assets/automotive.jpg" alt="Proyecto Uno">
+                    <p class="project-title">Automotive Web Page</p>
+                </a>
+            
+            </div>
+            </div>
+    </section>
+    <section id="tools" class="animate-on-scroll">
+        <h2>My Tools</h2>
+        <div class="tools-grid">
+            <div class="tool-tile">
+                <img src="assets/python_logo.png" alt="GitHub">
+                <p>Python</p>
+            </div>
+            <div class="tool-tile">
+                <img src="assets/html_logo.png" alt="HTML">
+                <p>HTML</p>
+            </div>
+            <div class="tool-tile">
+                <img src="assets/css_logo.png" alt="CSS">
+                <p>CSS</p>
+            </div>
+            <div class="tool-tile">
+                <img src="assets/js_logo.png" alt="JavaScript">
+                <p>JavaScript</p>
+            </div>
+            <div class="tool-tile">
+                <img src="assets/react_logo.png" alt="React">
+                <p>React</p>
+            </div>
+            <div class="tool-tile">
+                <img src="assets/flutter_logo.png" alt="Flutter">
+                <p>Flutter</p>
+            </div>
+            <div class="tool-tile">
+                <img src="assets/github_logo.png" alt="GitHub">
+                <p>GitHub</p>
+            </div>
+            <div class="tool-tile">
+                <img src="assets/asana_logo.png" alt="Asana">
+                <p>Asana</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="animate-on-scroll">
+        <h2>Let´s Connect!</h2>
+        <p class="lead">Reach me out.</p>
+        <div class="contact_img">
+            <a href="https://github.com/TecoZen" target="_blank">
+                <img src="assets/github_logo.png" alt="GitHub Logo">
+              </a>
+              <a href="https://www.linkedin.com/in/daniel-navas-garaicochea/" target="_blank">
+                <img src="assets/linkedin_logo.png" alt="LinkedIn Logo">
+              </a> 
+              <a href="mailto:danngwork@gmail.com" target="_blank">
+                <img src="assets/mail_logo.png" alt="LinkedIn Logo">
+              </a> 
+
+        </div>
+       
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Daniel Navas</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                } else {
+                    entry.target.classList.remove('show');
+                }
+            });
+        });
+
+        const hiddenElements = document.querySelectorAll('.animate-on-scroll');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+    <script>
+        const phrases = ["RESPONSIVE WEB", "MULTIPLATFORM APP"];
+        const typingSpeed = 100;
+        const erasingSpeed = 50;
+        const delayBetweenPhrases = 4000;
+        let phraseIndex = 0;
+        let charIndex = 0;
+        const dynamicText = document.getElementById("dynamic-text");
+    
+        function type() {
+            if (!dynamicText.classList.contains("typing")) {
+                dynamicText.classList.add("typing");
+            }
+            if (charIndex < phrases[phraseIndex].length) {
+                dynamicText.textContent += phrases[phraseIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(type, typingSpeed);
+            } else {
+                dynamicText.classList.remove("typing");
+                setTimeout(erase, delayBetweenPhrases);
+            }
+        }
+    
+        function erase() {
+            if (!dynamicText.classList.contains("typing")) {
+                dynamicText.classList.add("typing");
+            }
+            if (charIndex > 0) {
+                dynamicText.textContent = phrases[phraseIndex].substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(erase, erasingSpeed);
+            } else {
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                setTimeout(type, 500);
+            }
+        }
+    
+        // Iniciar animación al cargar la página
+        document.addEventListener("DOMContentLoaded", function () {
+            setTimeout(type, 500);
+        });
+    </script>
+    
+    
+</body>
+</html>
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tudominio.com/">
+    <meta property="og:title" content="Daniel Navas | Team Leader & Developer">
+    <meta property="og:description" content="Portfolio of Daniel Navas - Building responsive web & multiplatform apps">
+    <meta property="og:image" content="https://tudominio.com/assets/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Daniel Navas | Team Leader & Developer">
+    <meta name="twitter:description" content="Portfolio of Daniel Navas - Building responsive web & multiplatform apps">
+    <meta name="twitter:image" content="https://tudominio.com/assets/og-image.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio de Daniel Navas - Team Leader & Developer especializado en soluciones web y multiplataforma">
+    <title>Daniel Navas | Team Leader & Developer</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styless.css">
+</head>
+<body>
+    
+    <!-- Navbar con efecto glassmorphism -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-initial">DN</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#welcome-section" class="nav-link active"><i class="fas fa-user"></i> About</a></li>
+                <li><a href="#projects" class="nav-link"><i class="fas fa-code"></i> Projects</a></li>
+                <li><a href="#tools" class="nav-link"><i class="fas fa-tools"></i> Tools</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="welcome-section" class="animate-on-scroll">
+        <div class="hero-background">
+            <div class="hero-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-greeting">👋 Hello, I'm</p>
+                <h1 class="hero-name">Daniel Navas</h1>
+                
+                <div class="hero-typewriter">
+                    <span class="typewriter-prefix">I build </span>
+                    <span id="dynamic-text" class="dynamic-text"></span>
+                    <span class="cursor">|</span>
+                </div>
+                
+                <p class="hero-role">
+                    <span class="role-badge">TEAM LEADER</span>
+                    <span class="role-divider">•</span>
+                    <span class="role-badge">FULL-STACK DEVELOPER</span>
+                </p>
+                
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> View My Work
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-paper-plane"></i> Let's Talk
+                    </a>
+                </div>
+                
+                <div class="hero-social">
+                    <a href="https://github.com/TecoZen" target="_blank" class="social-link" aria-label="GitHub">
+                        <img src="assets/github_logo.png" alt="GitHub">
+                    </a>
+                    <a href="https://www.linkedin.com/in/daniel-navas-garaicochea/" target="_blank" class="social-link" aria-label="LinkedIn">
+                        <img src="assets/linkedin_logo.png" alt="LinkedIn">
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="profile-card">
+                    <div class="profile-glow"></div>
+                    <div class="profile-image">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <div class="profile-status">
+                        <span class="status-dot"></span>
+                        <span>Available for projects</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="animate-on-scroll">
+        <div class="section-header">
+            <span class="section-tag">Portfolio</span>
+            <h2>Featured Projects</h2>
+            <p>Explore some of my proyects</p>
+        </div>
+        
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <article class="project-card">
+                <div class="project-image">
+                    <img src="assets/kla.jpg" alt="Fantasy Card Game">
+                    <div class="project-overlay">
+                        <a href="kla_project.html" class="project-link-btn">
+                            <i class="fas fa-external-link-alt"></i> View Project
+                        </a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Fantasy Card Game</h3>
+                    <p class="project-description">Strategic card game with unique mechanics and immersive design.</p>
+                    <div class="project-tags">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">Game Design</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Project 2 -->
+            <article class="project-card">
+                <div class="project-image">
+                    <img src="assets/automotive.jpg" alt="Automotive Web Page">
+                    <div class="project-overlay">
+                        <a href="https://automotrizgtz.com/" target="_blank" class="project-link-btn">
+                            <i class="fas fa-external-link-alt"></i> Visit Site
+                        </a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Automotive Web Page</h3>
+                    <p class="project-description">Responsive web platform for the automotive sector with interactive catalog.</p>
+                    <div class="project-tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">Responsive</span>
+                        <span class="tag">SEO</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Project 3 -->
+            <article class="project-card">
+                <div class="project-image">
+                    <img src="assets/landpage.png" alt="Landing Store Page">
+                    <div class="project-overlay">
+                        <a href="land_page.html" class="project-link-btn">
+                            <i class="fas fa-external-link-alt"></i> View Project
+                        </a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Landing Store Page</h3>
+                    <p class="project-description">Landing page optimized for conversion with integrated shopping cart.</p>
+                    <div class="project-tags">
+                        <span class="tag">E-commerce</span>
+                        <span class="tag">UX/UI</span>
+                        <span class="tag">Animations</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Project 4 -->
+            <article class="project-card">
+                <div class="project-image">
+                    <img src="assets/automotive.jpg" alt="Automotive Web Page">
+                    <div class="project-overlay">
+                        <a href="https://automotrizgtz.com/" target="_blank" class="project-link-btn">
+                            <i class="fas fa-external-link-alt"></i> Visit Site
+                        </a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Automotive Web Page</h3>
+                    <p class="project-description">Landing page optimized for conversion with integrated shopping cart.</p>
+                    <div class="project-tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">Responsive</span>
+                        <span class="tag">SEO</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+        
+        <div class="projects-cta">
+            <a href="https://github.com/TecoZen" target="_blank" class="btn btn-outline">
+                <i class="fab fa-github"></i> View More on GitHub
+            </a>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools" class="animate-on-scroll">
+        <div class="section-header">
+            <span class="section-tag">Tech Stack</span>
+            <h2>My Tools & Technologies</h2>
+            <p>Tools I use to create exceptional digital experiences</p>
+        </div>
+        
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <img src="assets/python_logo.png" alt="Python">
+                </div>
+                <h4>Python</h4>
+                <p>Backend & Automation</p>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <img src="assets/html_logo.png" alt="HTML">
+                </div>
+                <h4>HTML5</h4>
+                <p>Structure & Semantics</p>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <img src="assets/css_logo.png" alt="CSS">
+                </div>
+                <h4>CSS3</h4>
+                <p>Styling & Animations</p>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <img src="assets/js_logo.png" alt="JavaScript">
+                </div>
+                <h4>JavaScript</h4>
+                <p>Interactivity & Logic</p>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <img src="assets/react_logo.png" alt="React">
+                </div>
+                <h4>React</h4>
+                <p>Frontend Framework</p>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <img src="assets/flutter_logo.png" alt="Flutter">
+                </div>
+                <h4>Flutter</h4>
+                <p>Multiplatform Apps</p>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <img src="assets/github_logo.png" alt="GitHub">
+                </div>
+                <h4>GitHub</h4>
+                <p>Version Control</p>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <img src="assets/asana_logo.png" alt="Asana">
+                </div>
+                <h4>Asana</h4>
+                <p>Project Management</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="animate-on-scroll">
+        <div class="contact-container">
+            <div class="contact-header">
+                <span class="section-tag">Get in Touch</span>
+                <h2>Let's Connect!</h2>
+                <p>¿Do you have a project in mind? I'd love to hear about it!</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-methods">
+                    <a href="https://github.com/TecoZen" target="_blank" class="contact-method">
+                        <div class="method-icon">
+                            <img src="assets/github_logo.png" alt="GitHub">
+                        </div>
+                        <div class="method-info">
+                            <h4>GitHub</h4>
+                            <p>Explore my code</p>
+                        </div>
+                        <i class="fas fa-arrow-right method-arrow"></i>
+                    </a>
+                    
+                    <a href="https://www.linkedin.com/in/daniel-navas-garaicochea/" target="_blank" class="contact-method">
+                        <div class="method-icon">
+                            <img src="assets/linkedin_logo.png" alt="LinkedIn">
+                        </div>
+                        <div class="method-info">
+                            <h4>LinkedIn</h4>
+                            <p>Professional network</p>
+                        </div>
+                        <i class="fas fa-arrow-right method-arrow"></i>
+                    </a>
+                    
+                    <a href="mailto:danngwork@gmail.com" class="contact-method">
+                        <div class="method-icon">
+                            <img src="assets/mail_logo.png" alt="Email">
+                        </div>
+                        <div class="method-info">
+                            <h4>Email</h4>
+                            <p>danngwork@gmail.com</p>
+                        </div>
+                        <i class="fas fa-arrow-right method-arrow"></i>
+                    </a>
+                </div>
+                
+                <div class="contact-cta">
+                    <a href="mailto:danngwork@gmail.com" class="btn btn-primary btn-large">
+                        <i class="fas fa-paper-plane"></i> Send Me a Message
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo-initial">DN</span>
+                <p>Daniel Navas</p>
+            </div>
+            <div class="footer-links">
+                <a href="#welcome-section">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#tools">Tools</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://github.com/TecoZen" target="_blank" aria-label="GitHub">
+                    <img src="assets/github_logo.png" alt="GitHub">
+                </a>
+                <a href="https://www.linkedin.com/in/daniel-navas-garaicochea/" target="_blank" aria-label="LinkedIn">
+                    <img src="assets/linkedin_logo.png" alt="LinkedIn">
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Daniel Navas. Built with <i class="fas fa-heart"></i> and code.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // ========================================
+        // 🎬 SCROLL ANIMATIONS
+        // ========================================
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach((el) => observer.observe(el));
+
+        // ========================================
+        // ✍️ TYPEWRITER EFFECT (Mejorado)
+        // ========================================
+        const phrases = ["RESPONSIVE WEB", "MULTIPLATFORM APP", "SCALABLE SOLUTIONS"];
+        const typingSpeed = 80;
+        const erasingSpeed = 40;
+        const delayBetweenPhrases = 2500;
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const dynamicText = document.getElementById("dynamic-text");
+        const cursor = document.querySelector(".cursor");
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                dynamicText.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                dynamicText.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            let typeSpeed = isDeleting ? erasingSpeed : typingSpeed;
+            
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                // Phrase complete, pause before deleting
+                typeSpeed = delayBetweenPhrases;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                // Phrase deleted, move to next
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+            
+            setTimeout(type, typeSpeed);
+        }
+
+        // Iniciar animación
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(type, 1000);
+        });
+
+        // ========================================
+        // 📱 MOBILE MENU TOGGLE
+        // ========================================
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileToggle?.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // ========================================
+        // 🔄 SMOOTH SCROLL + ACTIVE LINKS
+        // ========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Cerrar menú móvil si está abierto
+                    navLinks?.classList.remove('active');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+
+        // ========================================
+        // 🎯 ACTIVE LINK ON SCROLL
+        // ========================================
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href')?.slice(1) === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // ========================================
+        // ✨ HOVER EFFECTS FOR PROJECT CARDS
+        // ========================================
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.zIndex = '1';
+            });
+        });
+    </script>
+</body>
+</html>
